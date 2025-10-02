@@ -1,38 +1,88 @@
-import React from "react";
+import { useState, useEffect } from "react";
 
-const Home: React.FC = () => {
+const Home = () => {
+  const reasons = [
+    {
+      title: "Expertise & Innovation",
+      text: "Modern methods and years of experience for reliable results.",
+      img: "/choose1.png",
+    },
+    {
+      title: "On-Time Delivery",
+      text: "We value deadlines and deliver projects as promised.",
+      img: "/choose2.png",
+    },
+    {
+      title: "Quality Assurance",
+      text: "Committed to the highest standards in every detail.",
+      img: "/choose3.png",
+    },
+    {
+      title: "Reliable Partnership",
+      text: "We work closely with clients to bring visions to life.",
+      img: "/choose4.png",
+    },
+  ];
+
+  const [current, setCurrent] = useState(0);
+
+  const nextSlide = () => {
+    setCurrent((prev) => (prev + 1) % reasons.length);
+  };
+
+  const prevSlide = () => {
+    setCurrent((prev) => (prev - 1 + reasons.length) % reasons.length);
+  };
+
+  useEffect(() => {
+    const interval = setInterval(nextSlide, 4000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
-    <div>
-      {/* Hero Section */}
-      <section className="hero">
-        <div className="hero-text">
-          <h1>Building With Excellence</h1>
-          <p>
-            Axum Construction & Machineries - delivering innovation, safety, and sustainable solutions for every project.
-          </p>
-          <a href="/contact" className="btn-primary">Get in Touch</a>
+    <>
+      <section className="home-hero">
+        <video className="hero-video" autoPlay loop muted playsInline>
+          <source src="/home-video.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+
+        <div className="overlay">
+          <div className="hero-content">
+            <h1>
+              WELCOME TO <span>Construct</span>
+            </h1>
+            <h2>Your Partner in Building Excellence</h2>
+            <p>
+              Axum Construction and Machineries blends innovation with expertise.
+              We deliver projects on time, within budget, and with uncompromised quality.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section id="whychoose">
+      {/* ===== WHY CHOOSE US SLIDER ===== */}
+      <section className="why-choose-us">
         <h2>Why Choose Us</h2>
-        <div className="why-icons">
-          <div className="why-item"><div className="icon">🏗️</div><h3>Expertise</h3><p>18+ years delivering high-quality projects.</p></div>
-          <div className="why-item"><div className="icon">⚡</div><h3>Efficiency</h3><p>On-time delivery with modern equipment.</p></div>
-          <div className="why-item"><div className="icon">✅</div><h3>Reliability</h3><p>Trusted for safety and customer satisfaction.</p></div>
-          <div className="why-item"><div className="icon">🌍</div><h3>Sustainability</h3><p>Eco-friendly methods protecting tomorrow.</p></div>
+        <div className="slider">
+          <button className="prev" onClick={prevSlide}>
+            &#10094;
+          </button>
+
+          <div className="slide">
+            <img src={reasons[current].img} alt={reasons[current].title} />
+            <div className="slide-text">
+              <h3>{reasons[current].title}</h3>
+              <p>{reasons[current].text}</p>
+            </div>
+          </div>
+
+          <button className="next" onClick={nextSlide}>
+            &#10095;
+          </button>
         </div>
       </section>
-
-      {/* Commitment */}
-      <section className="commitment">
-        <h2>Commitment to Excellence</h2>
-        <p>
-          At Axum Construction, our commitment to excellence and customer satisfaction drives us to deliver outstanding results on every project.
-        </p>
-      </section>
-    </div>
+    </>
   );
 };
 

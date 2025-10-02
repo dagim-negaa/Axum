@@ -3,26 +3,42 @@ import { NavLink } from "react-router-dom";
 
 const Header: React.FC = () => {
   return (
-    <header>
-      <h1>
-        <NavLink to="/" style={{ display: "flex", alignItems: "center" }}>
-          <img
-            src="/a.png"
-            alt="Axum Logo"
-            style={{ height: "50px", marginRight: "10px" }}
-          />
-          Axum Construction
-        </NavLink>
-      </h1>
-      <nav>
-        <ul>
-          <li><NavLink to="/" end>Home</NavLink></li>
-          <li><NavLink to="/about">About</NavLink></li>
-          <li><NavLink to="/services">Services</NavLink></li>
-          <li><NavLink to="/projects">Projects</NavLink></li>
-          <li><NavLink to="/contact">Contact</NavLink></li>
-        </ul>
-      </nav>
+    <header className="site-header">
+      <div className="header-container">
+        <div className="logo-area">
+          <img src="/a.png" alt="Axum Logo" className="logo" />
+          <h1 className="company-name">Axum Construction & Machineries</h1>
+        </div>
+        <nav>
+          <ul>
+            <li>
+              <NavLink to="/" end className={({ isActive }) => (isActive ? "active" : "")}>
+                Home
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/about" className={({ isActive }) => (isActive ? "active" : "")}>
+                About
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/services" className={({ isActive }) => (isActive ? "active" : "")}>
+                Services
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/projects" className={({ isActive }) => (isActive ? "active" : "")}>
+                Projects
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/contact" className={({ isActive }) => (isActive ? "active" : "")}>
+                Contact
+              </NavLink>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </header>
   );
 };
